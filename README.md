@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Skambordix Skate Shop
 
 The storefront is static HTML, CSS, and JavaScript. Firebase Authentication manages accounts, and Cloud Firestore stores customer profiles, admin-added products, and orders. GitHub Pages can host the site files; it is not the database.
@@ -26,3 +27,6 @@ Firebase order storage remains separate from email delivery. Firebase's Trigger 
 ## Payments
 
 Cash on Delivery is enabled. GCash/PayMongo is intentionally unavailable: a static browser app cannot securely verify payment or protect a payment secret. Do not mark online payments paid from client-side code; connect a trusted payment backend before enabling it.
+=======
+# Skate
+>>>>>>> 36b792c1c9b5cc19790ee320bdaaa205617ecb2d
