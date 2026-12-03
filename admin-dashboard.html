@@ -68,7 +68,7 @@
                             <input id="admin-date-to" name="to" type="date" required>
                         </div>
                         <button class="reports-button" type="submit">Apply filter</button>
-                        <button id="admin-export" class="reports-button reports-button-secondary" type="button">Export PDF</button>
+                        <button id="admin-export" class="reports-button reports-button-secondary" type="button">Export all orders PDF</button>
                     </form>
 
                     <div class="reports-summary admin-summary" aria-label="Store summary">
@@ -198,7 +198,7 @@
         <section id="admin-print-report" class="admin-print-report" hidden aria-label="Sales export report">
             <header>
                 <p>SKAMBORDIX SKATE SHOP</p>
-                <h1>Sales report</h1>
+                <h1>All orders report</h1>
                 <p id="admin-print-range"></p>
             </header>
             <div class="admin-print-summary">
@@ -217,7 +217,7 @@
     </main>
 
     <script type="module" src="js/firebase.js"></script>
-    <script src="js/admin-dashboard.js?v=8"></script>
+    <script src="js/admin-dashboard.js?v=9"></script>
     <script src="js/session-nav.js?v=2"></script>
 </body>
 </html>

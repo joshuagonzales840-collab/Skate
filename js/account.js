@@ -14,7 +14,7 @@
     if (error.code === "auth/invalid-credential" ||
         error.code === "auth/user-not-found" ||
         error.code === "auth/wrong-password") {
-      return "Email or password is incorrect. The store admin signs in with joshuagonzales840@gmail.com, not Admin@gmail.com.";
+      return "Email or password is incorrect. The store admin signs in with order@intern7zsa.net, not Admin@gmail.com.";
     }
     if (error.code === "auth/too-many-requests") {
       return "Too many sign-in attempts. Wait a few minutes, then try again or reset your password.";
@@ -81,7 +81,7 @@
         const button = event.currentTarget;
         const email = document.getElementById("login-email").value.trim().toLowerCase();
         if (!email) {
-          showMessage("Enter your Firebase account email first. For store admin, use joshuagonzales840@gmail.com.", false);
+          showMessage("Enter your Firebase account email first. For store admin, use order@intern7zsa.net.", false);
           document.getElementById("login-email").focus();
           return;
         }

@@ -312,15 +312,28 @@ body {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .reports-card,
-    .reports-orders {
+    .reports-card {
         break-inside: avoid;
+        border-color: #bbb;
+        box-shadow: none;
+    }
+
+    .reports-orders {
+        break-inside: auto;
         border-color: #bbb;
         box-shadow: none;
     }
 
     .reports-table-wrap {
         overflow: visible;
+    }
+
+    .reports-orders thead {
+        display: table-header-group;
+    }
+
+    .reports-orders tr {
+        break-inside: avoid;
     }
 
     .reports-orders th,

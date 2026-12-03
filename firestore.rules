@@ -7,7 +7,7 @@ service cloud.firestore {
 
     function admin() {
       return signedIn()
-        && request.auth.token.email == 'joshuagonzales840@gmail.com'
+        && request.auth.token.email == 'order@intern7zsa.net'
         && request.auth.token.email_verified == true;
     }
 

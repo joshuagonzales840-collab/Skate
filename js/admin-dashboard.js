@@ -18,7 +18,7 @@
     try {
       await api.sendVerificationEmail();
       document.getElementById("admin-login-message").textContent =
-        "A fresh verification email was requested for joshuagonzales840@gmail.com. Open the newest message, then sign out and back in.";
+        "A fresh verification email was requested for order@intern7zsa.net. Open the newest message, then sign out and back in.";
     } catch (error) {
       document.getElementById("admin-login-message").textContent =
         error.message || "Could not send the verification email.";
@@ -81,6 +81,28 @@
     document.getElementById("admin-order-range").textContent = from + " to " + to;
     renderOrders(orders, "admin-overview-orders-body", true);
     renderOrders(orders, "admin-orders-body", false);
+  }
+
+  function preparePrintReport(orders) {
+    const sales = orders.filter((order) => order.orderStatus !== "cancelled");
+    const printBody = document.getElementById("admin-print-orders-body");
+    printBody.replaceChildren();
+    orders.forEach((order) => {
+      appendRow(printBody, [
+        "#" + order.dbOrderId,
+        order.name + " · " + order.email,
+        new Date(order.date).toLocaleString("en-PH"),
+        order.paymentStatus + " (" + String(order.method || "").toUpperCase() + ")",
+        order.orderStatus,
+        currency.format(order.total)
+      ]);
+    });
+    document.getElementById("admin-print-range").textContent = "All dates · " + orders.length.toLocaleString("en-PH") + " orders";
+    document.getElementById("admin-print-order-count").textContent = orders.length.toLocaleString("en-PH");
+    document.getElementById("admin-print-sales-total").textContent =
+      currency.format(sales.reduce((sum, order) => sum + order.total, 0));
+    document.getElementById("admin-print-paid-total").textContent =
+      currency.format(sales.filter((order) => order.paymentStatus === "paid").reduce((sum, order) => sum + order.total, 0));
   }
 
   function renderOrders(orders, bodyId, overview) {
@@ -168,7 +190,12 @@
     event.preventDefault();
     loadOverview().catch((error) => { message.textContent = error.message || "Could not load orders."; });
   });
-  document.getElementById("admin-export").addEventListener("click", () => window.print());
+  document.getElementById("admin-export").addEventListener("click", () => {
+    preparePrintReport(cachedOrders);
+    document.body.classList.add("admin-printing");
+    window.print();
+  });
+  window.addEventListener("afterprint", () => document.body.classList.remove("admin-printing"));
   document.getElementById("customer-search").addEventListener("submit", (event) => {
     event.preventDefault();
     renderCustomers(document.getElementById("customer-query").value).catch((error) => { message.textContent = error.message || "Could not search customers."; });
@@ -235,7 +262,7 @@
         content.hidden = true;
         login.hidden = false;
         resendVerification.hidden = false;
-        document.getElementById("admin-login-message").textContent = "Firebase still reports this email as unverified. Confirm the verification link was opened for joshuagonzales840@gmail.com, then sign out and sign in again. You can resend the verification email from Account.";
+        document.getElementById("admin-login-message").textContent = "Firebase still reports this email as unverified. Confirm the verification link was opened for order@intern7zsa.net, then sign out and sign in again. You can resend the verification email from Account.";
         return;
       }
       login.hidden = true;

@@ -1,6 +1,6 @@
 window.orderEmailConfig = Object.freeze({
-  publicKey: "n3yX6y9j1d556uQLw",
-  serviceId: "service_zg85b7s",
-  templateId: "template_v5cxg29",
+  publicKey: "iug2g3lrSeVP1JdYU",
+  serviceId: "service_a9hs0kc",
+  templateId: "template_h70gx9j",
   adminEmail: "skambordix@intern7zsa.online",
 });
